@@ -1,0 +1,24 @@
+# Dockerfile.node — Docker image for a RAFT node
+
+FROM golang:1.20-alpine
+
+WORKDIR /app
+
+# Install netem for fault injection
+RUN apk add --no-cache iproute2 bash
+
+# Copy Go module files and download dependencies
+COPY go.mod ./
+RUN go mod download
+
+# Copy source files
+COPY . .
+
+# Build RAFT node binary
+RUN go build -o raft-node ./cmd/node
+
+# Expose gRPC port
+EXPOSE 5001
+
+# Start node
+CMD ["./raft-node"]

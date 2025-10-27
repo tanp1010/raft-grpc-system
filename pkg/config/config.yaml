@@ -1,0 +1,5 @@
+node_id: "node1"
+node_address: "localhost:5001"
+peer_addresses:
+  - "localhost:5002"
+  - "localhost:5003"

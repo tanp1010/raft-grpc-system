@@ -1,0 +1,53 @@
+version: "3.8"
+
+networks:
+  raft_net:
+
+services:
+  coordinator:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.coord
+    container_name: coordinator
+    depends_on:
+      - node1
+      - node2
+      - node3
+    networks:
+      - raft_net
+
+  node1:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.node
+    container_name: node1
+    environment:
+      - CONFIG_PATH=pkg/config/config.yaml
+    networks:
+      - raft_net
+    ports:
+      - "5001:5001"
+
+  node2:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.node
+    container_name: node2
+    environment:
+      - CONFIG_PATH=pkg/config/config.yaml
+    networks:
+      - raft_net
+    ports:
+      - "5002:5002"
+
+  node3:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.node
+    container_name: node3
+    environment:
+      - CONFIG_PATH=pkg/config/config.yaml
+    networks:
+      - raft_net
+    ports:
+      - "5003:5003"

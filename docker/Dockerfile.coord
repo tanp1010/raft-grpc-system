@@ -1,0 +1,18 @@
+# Dockerfile.coord — Docker image for RAFT cluster coordinator
+
+FROM golang:1.20-alpine
+
+WORKDIR /app
+
+# Copy Go module files and download dependencies
+COPY go.mod ./
+RUN go mod download
+
+# Copy source code
+COPY . .
+
+# Build coordinator binary
+RUN go build -o coordinator ./cmd/coordinator
+
+# Expose no ports (coordinator is a gRPC client only)
+CMD ["./coordinator"]

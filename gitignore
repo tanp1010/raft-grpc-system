@@ -1,0 +1,43 @@
+# Binaries
+/bin/
+/*.exe
+/*.out
+/*.test
+
+# Build artifacts
+*.o
+*.a
+*.so
+*.log
+
+# Dependency directories
+/vendor/
+/node_modules/
+
+# IDE/editor configs
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Go coverage files
+*.coverprofile
+
+# Docker
+docker-compose.override.yml
+*.pid
+
+# Logs and temporary
+*.tmp
+*.log
+*.lock
+
+# Proto build outputs
+api/raftpb/*.pb.go
+api/raftpb/*.grpc.pb.go
